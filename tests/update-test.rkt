@@ -48,11 +48,33 @@
   (check-equal? upd:current-update-key-id "threadly-2026-10")
   (check-equal? upd:current-update-application-id "site.jrtx.threadly")
   (check-equal? (upd:manifest-url)
-                "https://github.com/turlamai/threadly/releases/latest/download/update-manifest.json")
+                "https://dl.jrtx.site/turlamai/threadly/releases/latest/download/update-manifest.json")
   (check-equal?
    (parameterize ([upd:current-update-base-url "https://feed.test/threadly/"])
      (upd:manifest-url))
    "https://feed.test/threadly/update-manifest.json"))
+
+;; ---- download edge --------------------------------------------------------------
+;; The manifest is read from the edge and the artifact from the same host;
+;; the signed size and SHA-256 are untouched by the rewrite.
+
+(test-case "release asset URLs follow the manifest host"
+  (check-equal? (upd:artifact-url-on
+                 upd:edge-release-base
+                 "https://github.com/turlamai/threadly/releases/download/v9.9.9/threadly-9.9.9-windows-x64.zip")
+                "https://dl.jrtx.site/turlamai/threadly/releases/download/v9.9.9/threadly-9.9.9-windows-x64.zip")
+  (check-equal? (upd:artifact-url-on
+                 upd:github-release-base
+                 "https://github.com/turlamai/threadly/releases/download/v9.9.9/threadly-9.9.9-windows-x64.zip")
+                "https://github.com/turlamai/threadly/releases/download/v9.9.9/threadly-9.9.9-windows-x64.zip")
+  (check-equal? (upd:artifact-url-on
+                 upd:edge-release-base
+                 "https://example.com/other/threadly-9.9.9-windows-x64.zip")
+                "https://example.com/other/threadly-9.9.9-windows-x64.zip")
+  (check-equal? (upd:artifact-url-on
+                 #f
+                 "https://github.com/turlamai/threadly/releases/download/v9.9.9/threadly-9.9.9-windows-x64.zip")
+                "https://github.com/turlamai/threadly/releases/download/v9.9.9/threadly-9.9.9-windows-x64.zip"))
 
 ;; ---- rollout bucket ------------------------------------------------------------
 

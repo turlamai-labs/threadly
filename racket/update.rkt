@@ -53,6 +53,9 @@
          current-update-application-id
          releases-page
          manifest-url
+         github-release-base
+         edge-release-base
+         artifact-url-on
          current-update-base-url
          destination-path
          update-state-snapshot
@@ -82,18 +85,66 @@
 
 (define releases-page "https://github.com/turlamai/threadly/releases/latest")
 
-;; The moving "latest" location; fetch-update-manifest follows the release
-;; asset's 302 to the CDN internally (rivet#153). The parameter is a test
-;; seam: tests point it at an unreachable local URL instead of touching
-;; the network (checks run on backend serve threads in production, where
-;; the default is always in force).
+;; ---- download edge -----------------------------------------------------------
+;; dl.jrtx.site is a Cloudflare worker in front of the GitHub release: the
+;; same signed manifest and the same artifacts, served from a node that is
+;; reachable from mainland China. GitHub stays as the fallback, and nothing
+;; about trust changes — the manifest signature and the artifact SHA-256 are
+;; verified exactly as before, whichever host delivered the bytes.
+
+(define github-release-base "https://github.com/turlamai/threadly/releases")
+(define edge-release-base "https://dl.jrtx.site/turlamai/threadly/releases")
+
+;; The parameter is a test seam: tests point it at an unreachable local URL
+;; instead of touching the network (checks run on backend serve threads in
+;; production, where the default is always in force).
 (define current-update-base-url (make-parameter #f))
 
+;; The moving "latest" location. On GitHub, fetch-update-manifest follows
+;; the release asset's 302 to the CDN internally (rivet#153); the edge
+;; answers directly.
 (define (manifest-url)
   (define base (current-update-base-url))
   (if base
       (string-append (string-trim base "/" #:right? #t) "/update-manifest.json")
-      "https://github.com/turlamai/threadly/releases/latest/download/update-manifest.json"))
+      "https://dl.jrtx.site/turlamai/threadly/releases/latest/download/update-manifest.json"))
+
+(define (github-manifest-url)
+  (string-append github-release-base "/latest/download/update-manifest.json"))
+
+;; Fetch and verify the signed manifest: the edge first, GitHub when the edge
+;; cannot be reached or answers something that does not verify. With the
+;; test seam set there is one attempt. Answers the manifest and the release
+;; base it came from (#f when the seam was set).
+(define (fetch-verified-manifest)
+  (define (fetch url)
+    (fetch-update-manifest url (embedded-public-key) #:key-id current-update-key-id))
+  (if (current-update-base-url)
+      (cons (fetch (manifest-url)) #f)
+      (with-handlers ([exn:fail?
+                       (lambda (_)
+                         (cons (fetch (github-manifest-url)) github-release-base))])
+        (cons (fetch (manifest-url)) edge-release-base))))
+
+;; The artifact URL named by the signed manifest, served by BASE when it is
+;; a release asset of this repository. Any other URL is kept as it is, so
+;; the feed is never rewritten for a host it does not name.
+(define (artifact-url-on base url)
+  (define prefix (string-append github-release-base "/download/"))
+  (if (and base
+           (string? url)
+           (string-prefix? url prefix))
+      (string-append base "/download/" (substring url (string-length prefix)))
+      url))
+
+;; The same candidate with its artifact fetched from the host that served
+;; the manifest. Size and SHA-256 still come from the signed manifest.
+(define (candidate-on-base candidate base)
+  (define artifact (update-candidate-artifact candidate))
+  (update-candidate
+   (update-candidate-manifest candidate)
+   (struct-copy update-artifact artifact
+                [url (artifact-url-on base (update-artifact-url artifact))])))
 
 (define maximum-download-bytes (* 800 1024 1024))
 
@@ -260,12 +311,8 @@
              (list 'failed (exn-message e)))])
        (reset-update-state!)
        (state-set! 'phase "checking")
-       (define manifest
-         (fetch-update-manifest (manifest-url)
-                                (embedded-public-key)
-                                #:key-id current-update-key-id))
-       ;; fetch-update-manifest follows GitHub release-asset redirections
-       ;; internally; it accepts only #:key-id and #:maximum-bytes.
+       (define fetched (fetch-verified-manifest))
+       (define manifest (car fetched))
        (define config
          (updater-config current-update-application-id
                          current-version
@@ -293,7 +340,9 @@
        ;; channel to learn the host's shape (install_shape()/IsMsiInstall
        ;; live in the hosts). Revisit when the feed carries per-kind
        ;; entries; upstream support: rivet/distribution select-update.
-       (define candidate (select-update config manifest))
+       (define selected (select-update config manifest))
+       ;; The artifact is fetched from the host that served the manifest.
+       (define candidate (and selected (candidate-on-base selected (cdr fetched))))
        (cond
          [candidate
           (set-box! candidate-box candidate)
