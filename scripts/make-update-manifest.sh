@@ -47,7 +47,7 @@ BUILD="$(sed -nE 's/.*\(build \. ([0-9]+)\).*/\1/p' "$ROOT/rivet.rktd" | head -n
   exit 1
 }
 
-BASE_URL="${RELEASE_ASSET_BASE_URL:-https://github.com/turlamai/threadly/releases/download/$TAG}"
+BASE_URL="${RELEASE_ASSET_BASE_URL:-https://github.com/turlamai-labs/threadly/releases/download/$TAG}"
 
 # Ed25519 needs OpenSSL 3+ (macOS ships LibreSSL, which cannot do it).
 OPENSSL_BIN="${OPENSSL_BIN:-}"

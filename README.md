@@ -9,7 +9,7 @@ on macOS, Windows and Linux. Mobile apps are a planned native roadmap
 (Swift/Kotlin) after the desktop line settles; they are not a current
 delivery.
 
-[![CI](https://github.com/turlamai/threadly/actions/workflows/ci.yml/badge.svg)](https://github.com/turlamai/threadly/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/turlamai/threadly)](https://github.com/turlamai/threadly/releases/latest) [![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-blue)](https://github.com/turlamai/threadly/releases/latest) [![License](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE) ![Racket](https://img.shields.io/badge/Racket-9.3-9D00FF?logo=racket&logoColor=white)
+[![CI](https://github.com/turlamai-labs/threadly/actions/workflows/ci.yml/badge.svg)](https://github.com/turlamai-labs/threadly/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/turlamai-labs/threadly)](https://github.com/turlamai-labs/threadly/releases/latest) [![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-blue)](https://github.com/turlamai-labs/threadly/releases/latest) [![License](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE) ![Racket](https://img.shields.io/badge/Racket-9.3-9D00FF?logo=racket&logoColor=white)
 
 **English** · [中文](README.zh-CN.md)
 
@@ -101,7 +101,7 @@ thread and use the Summarize / Translate toolbar buttons.
 
 ## Install
 
-Download from [Releases](https://github.com/turlamai/threadly/releases/latest).
+Download from [Releases](https://github.com/turlamai-labs/threadly/releases/latest).
 Assets follow `threadly-<version>-<os>-<arch>.<ext>`:
 
 | Platform | Installers | Portable / in-app update payload |
@@ -113,7 +113,7 @@ Assets follow `threadly-<version>-<os>-<arch>.<ext>`:
 Every release carries a checked `SHA256SUMS`, and the in-app updater
 consumes the Ed25519-signed `update-manifest.json` feed (key id
 `threadly-2026-10`; Sigstore provenance: `gh attestation verify <file>
--R turlamai/threadly`). The update behavior contract is recorded in
+-R turlamai-labs/threadly`). The update behavior contract is recorded in
 [docs/UPDATE.md](docs/UPDATE.md).
 
 Package signing status: the macOS DMG is ad-hoc signed (Gatekeeper may
@@ -133,7 +133,7 @@ racket racket/cli.rkt search "raco"     # search the archive
 racket racket/cli.rkt doctor            # local environment check (offline)
 ```
 
-Threadly follows the [Rivet](https://github.com/turlamai/rivet)
+Threadly follows the [Rivet](https://github.com/turlamai-labs/rivet)
 architecture: a Racket engine behind first-party native hosts. The macOS
 shell lives in `macos-host/` and builds through `raco rivet build`.
 

@@ -5,7 +5,7 @@ Racket 社区论坛的原生客户端——不开浏览器标签页就能浏览�
 提案与生态动态都发生在这个论坛上,Threadly 给这些长技术帖一套配得上内容
 的阅读体验:目前面向桌面；移动端是后续原生 roadmap（Swift/Kotlin），不是当前交付。
 
-[![CI](https://github.com/turlamai/threadly/actions/workflows/ci.yml/badge.svg)](https://github.com/turlamai/threadly/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/turlamai/threadly)](https://github.com/turlamai/threadly/releases/latest) [![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-blue)](https://github.com/turlamai/threadly/releases/latest) [![License](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE) ![Racket](https://img.shields.io/badge/Racket-9.3-9D00FF?logo=racket&logoColor=white)
+[![CI](https://github.com/turlamai-labs/threadly/actions/workflows/ci.yml/badge.svg)](https://github.com/turlamai-labs/threadly/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/turlamai-labs/threadly)](https://github.com/turlamai-labs/threadly/releases/latest) [![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-blue)](https://github.com/turlamai-labs/threadly/releases/latest) [![License](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE) ![Racket](https://img.shields.io/badge/Racket-9.3-9D00FF?logo=racket&logoColor=white)
 
 [English](README.md) · **中文**
 
@@ -65,7 +65,7 @@ Windows / Linux 的对齐排在 issue #17 和 #18。
 
 ## 安装
 
-从 [Releases](https://github.com/turlamai/threadly/releases/latest) 下载。
+从 [Releases](https://github.com/turlamai-labs/threadly/releases/latest) 下载。
 资产统一按 `threadly-<version>-<os>-<arch>.<ext>` 命名：
 
 | 平台 | 安装器 | 便携 / 应用内更新载荷 |
@@ -76,7 +76,7 @@ Windows / Linux 的对齐排在 issue #17 和 #18。
 
 每个版本都带校验过的 `SHA256SUMS`；应用内更新消费 Ed25519 签名的
 `update-manifest.json` feed（key id `threadly-2026-10`；Sigstore 溯源：
-`gh attestation verify <file> -R turlamai/threadly`）。更新行为契约见
+`gh attestation verify <file> -R turlamai-labs/threadly`）。更新行为契约见
 [docs/UPDATE.md](docs/UPDATE.md)。
 
 签名状态：macOS DMG 为 ad-hoc 签名（Gatekeeper 可能告警——右键应用选
@@ -94,7 +94,7 @@ racket racket/cli.rkt search "raco"     # 搜索归档
 racket racket/cli.rkt doctor            # 本地环境自检(离线)
 ```
 
-Threadly 遵循 [Rivet](https://github.com/turlamai/rivet) 架构:
+Threadly 遵循 [Rivet](https://github.com/turlamai-labs/rivet) 架构:
 Racket 引擎 + 各平台第一方原生 UI。macOS 壳在 `macos-host/`,通过
 `raco rivet build` 构建。
 

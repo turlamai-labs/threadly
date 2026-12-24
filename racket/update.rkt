@@ -83,7 +83,7 @@
 (define current-update-key-id "threadly-2026-10")
 (define current-update-application-id "site.jrtx.threadly")
 
-(define releases-page "https://github.com/turlamai/threadly/releases/latest")
+(define releases-page "https://github.com/turlamai-labs/threadly/releases/latest")
 
 ;; ---- download edge -----------------------------------------------------------
 ;; dl.jrtx.site is a Cloudflare worker in front of the GitHub release: the
@@ -92,8 +92,8 @@
 ;; about trust changes — the manifest signature and the artifact SHA-256 are
 ;; verified exactly as before, whichever host delivered the bytes.
 
-(define github-release-base "https://github.com/turlamai/threadly/releases")
-(define edge-release-base "https://dl.jrtx.site/turlamai/threadly/releases")
+(define github-release-base "https://github.com/turlamai-labs/threadly/releases")
+(define edge-release-base "https://dl.jrtx.site/turlamai-labs/threadly/releases")
 
 ;; The parameter is a test seam: tests point it at an unreachable local URL
 ;; instead of touching the network (checks run on backend serve threads in
@@ -107,7 +107,7 @@
   (define base (current-update-base-url))
   (if base
       (string-append (string-trim base "/" #:right? #t) "/update-manifest.json")
-      "https://dl.jrtx.site/turlamai/threadly/releases/latest/download/update-manifest.json"))
+      "https://dl.jrtx.site/turlamai-labs/threadly/releases/latest/download/update-manifest.json"))
 
 (define (github-manifest-url)
   (string-append github-release-base "/latest/download/update-manifest.json"))

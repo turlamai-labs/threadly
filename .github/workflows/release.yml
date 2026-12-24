@@ -55,7 +55,7 @@ jobs:
       - name: Install pinned Rivet (the signer)
         run: |
           set -euo pipefail
-          git clone https://github.com/turlamai/rivet.git "$RUNNER_TEMP/rivet"
+          git clone https://github.com/turlamai-labs/rivet.git "$RUNNER_TEMP/rivet"
           git -C "$RUNNER_TEMP/rivet" checkout "$RIVET_PIN"
           raco pkg install --auto --no-docs --name rivet --link "$RUNNER_TEMP/rivet"
       - name: Sign a stub manifest with the release key
@@ -118,7 +118,7 @@ jobs:
       - name: Install pinned Rivet
         run: |
           set -euo pipefail
-          git clone https://github.com/turlamai/rivet.git "$RUNNER_TEMP/rivet"
+          git clone https://github.com/turlamai-labs/rivet.git "$RUNNER_TEMP/rivet"
           git -C "$RUNNER_TEMP/rivet" checkout "$RIVET_PIN"
           raco pkg install --auto --no-docs --name rivet --link "$RUNNER_TEMP/rivet"
       - name: Version preflight (VERSION == rivet.rktd == racket/version.rkt == tag)
@@ -220,7 +220,7 @@ jobs:
       - name: Install pinned Rivet
         shell: pwsh
         run: |
-          git clone https://github.com/turlamai/rivet.git "$env:RUNNER_TEMP\rivet"
+          git clone https://github.com/turlamai-labs/rivet.git "$env:RUNNER_TEMP\rivet"
           git -C "$env:RUNNER_TEMP\rivet" checkout $env:RIVET_PIN
           raco pkg install --auto --no-docs --name rivet --link "$env:RUNNER_TEMP\rivet"
       - name: Install WiX (v5; rivet's MSI toolchain)
@@ -273,7 +273,7 @@ jobs:
       # GitHub does not allow expressions in `uses:`, so this action pin
       # stays literal — keep it in sync with RIVET_PIN above.
       - name: Set up embeddable Racket CS
-        uses: turlamai/rivet/.github/actions/setup-embed-racket@0db8b76396f70dde6d0a9c7935a0bd91d8c066f3
+        uses: turlamai-labs/rivet/.github/actions/setup-embed-racket@0db8b76396f70dde6d0a9c7935a0bd91d8c066f3
       # The source-built minimal runtime ships without the packages that
       # provide `raco make` (compiler-lib) and `raco ctool` (cext-lib),
       # which `raco rivet build` drives; crypto is a rivet/distribution
@@ -283,7 +283,7 @@ jobs:
       - name: Install pinned Rivet
         run: |
           set -euo pipefail
-          git clone https://github.com/turlamai/rivet.git "$RUNNER_TEMP/rivet"
+          git clone https://github.com/turlamai-labs/rivet.git "$RUNNER_TEMP/rivet"
           git -C "$RUNNER_TEMP/rivet" checkout "$RIVET_PIN"
           raco pkg install --auto --no-docs --name rivet --link "$RUNNER_TEMP/rivet"
       - name: Install GTK4, WebKitGTK, rpm and packaging tooling
@@ -378,7 +378,7 @@ jobs:
       - name: Install pinned Rivet
         run: |
           set -euo pipefail
-          git clone https://github.com/turlamai/rivet.git "$RUNNER_TEMP/rivet"
+          git clone https://github.com/turlamai-labs/rivet.git "$RUNNER_TEMP/rivet"
           git -C "$RUNNER_TEMP/rivet" checkout "$RIVET_PIN"
           raco pkg install --auto --no-docs --name rivet --link "$RUNNER_TEMP/rivet"
       - uses: actions/download-artifact@v4

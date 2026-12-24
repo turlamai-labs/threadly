@@ -48,7 +48,7 @@ jobs:
           raco test tests/reader-domain-test.rkt
       - name: Install Glaze for replacement host
         shell: bash
-        run: raco pkg install --auto --no-docs --skip-installed 'https://github.com/turlamai/glaze.git#680ba4dd8ebe453c6852c7138505b747659f0146'
+        run: raco pkg install --auto --no-docs --skip-installed 'https://github.com/turlamai-labs/glaze.git#680ba4dd8ebe453c6852c7138505b747659f0146'
       - name: Compile Glaze host before installing Rivet
         shell: bash
         run: raco make host/main.rkt
@@ -58,7 +58,7 @@ jobs:
       - name: Checkout Rivet (sibling)
         uses: actions/checkout@v4
         with:
-          repository: turlamai/rivet
+          repository: turlamai-labs/rivet
           ref: ${{ env.RIVET_PIN }}
           path: rivet
       - name: Link Rivet
@@ -93,7 +93,7 @@ jobs:
       - name: Checkout Rivet (sibling)
         uses: actions/checkout@v4
         with:
-          repository: turlamai/rivet
+          repository: turlamai-labs/rivet
           ref: ${{ env.RIVET_PIN }}
           path: rivet
       - name: Install Racket (CS, arm64)
@@ -131,7 +131,7 @@ jobs:
       - name: Checkout Rivet (sibling)
         uses: actions/checkout@v4
         with:
-          repository: turlamai/rivet
+          repository: turlamai-labs/rivet
           ref: ${{ env.RIVET_PIN }}
           path: rivet
       - name: Install Racket (CS)
@@ -176,7 +176,7 @@ jobs:
       - name: Checkout Rivet (sibling)
         uses: actions/checkout@v4
         with:
-          repository: turlamai/rivet
+          repository: turlamai-labs/rivet
           ref: ${{ env.RIVET_PIN }}
           path: rivet
       - name: Install Racket (CS)
