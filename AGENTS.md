@@ -84,7 +84,7 @@ pin、开发跟最新。图标改版走 `scripts/make-icons.py`,禁止手改生�
 ## 版本与发布
 
 - **发版以 taskly v0.1.2 实际资产为家族标杆**,已有平台范围逐项对齐:
-  macOS arm64/x64 各 dmg+zip(更新载荷)且每件带 `.sha256` sidecar,汇总
+  macOS arm64 的 dmg+zip(更新载荷)且每件带 `.sha256` sidecar,汇总
   `SHA256SUMS`,加单一签名 feed `update-manifest.json`;Windows/Linux
   宿主落地后按标杆补 msi+zip 与 deb+rpm+AppImage+tar.gz+zip 全矩阵。
 - 发版前必实测产物(下载 dmg/安装、启动、读帖)。

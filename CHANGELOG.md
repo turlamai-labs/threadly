@@ -34,7 +34,8 @@ Windows and Linux host parity is queued as issues #17 and #18.
   dropping the tail.
 
 ### Changed
-- Long threads load in batches (macOS): the one-shot blocking "Load
+
+- Intel macOS is dropped: macOS is Apple silicon only, so releases no longer build or ship the `macos-x64` DMG and ZIP, and the update feed carries the arm64 package alone.- Long threads load in batches (macOS): the one-shot blocking "Load
   all" is replaced by a "Load more" bar that fetches about twenty posts
   per round trip and appends them in place, so the scroll position
   survives each batch. The engine's new `topic-posts-page` RPC backs

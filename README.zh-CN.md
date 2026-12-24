@@ -70,7 +70,7 @@ Windows / Linux 的对齐排在 issue #17 和 #18。
 
 | 平台 | 安装器 | 便携 / 应用内更新载荷 |
 |---|---|---|
-| macOS 14+（Apple silicon / Intel） | `threadly-<version>-macos-arm64.dmg` · `-x64.dmg` | `threadly-<version>-macos-arm64.zip` · `-x64.zip` |
+| macOS 14+（Apple 芯片） | `threadly-<version>-macos-arm64.dmg` | `threadly-<version>-macos-arm64.zip` |
 | Windows 10+ x64 | `threadly-<version>-windows-x64.msi` | `threadly-<version>-windows-x64.zip` |
 | Linux x64 / arm64 | `threadly-<version>-linux-<arch>.deb` · `.rpm` · `.AppImage` · `.flatpak`（app id `site.jrtx.threadly`；`flatpak --user install ./threadly-<version>-linux-<arch>.flatpak` 安装） | `threadly-<version>-linux-<arch>.tar.gz`（feed 载荷） · `-linux-<arch>.zip` |
 
