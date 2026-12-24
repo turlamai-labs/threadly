@@ -78,7 +78,7 @@ jobs:
           chmod 600 "$KEY_PEM"
           printf '%s\n' "$UPDATE_ED25519_PRIVATE_KEY" > "$KEY_PEM"
           VERSION="$(tr -d '[:space:]' < VERSION)"
-          for name in macos-arm64.zip macos-x64.zip windows-x64.zip linux-x64.tar.gz; do
+          for name in macos-arm64.zip windows-x64.zip linux-x64.tar.gz; do
             # the manifest schema requires a positive payload size, so the
             # stubs carry a marker line rather than being empty
             printf 'threadly signing preflight stub\n' > "$TMP/threadly-$VERSION-$name"
@@ -95,7 +95,6 @@ jobs:
       matrix:
         include:
           - { arch: arm64, runner: macos-latest, racket-arch: arm64 }
-          - { arch: x64, runner: macos-15-intel, racket-arch: x64 }
     env:
       # Production signing lights up as soon as the account-level secrets
       # exist (Developer ID p12 + App Store Connect API key) and applies to
@@ -392,7 +391,7 @@ jobs:
           set -euo pipefail
           VERSION="${GITHUB_REF_NAME#v}"
           mkdir -p dist
-          mv artifacts/macos-arm64/* artifacts/macos-x64/* artifacts/windows/* \
+          mv artifacts/macos-arm64/* artifacts/windows/* \
              artifacts/linux-x64/* artifacts/linux-arm64/* dist/
           # The portable zips (macOS/Windows) and the tar.gz (Linux) are the
           # update feed, assembled and signed by make-update-manifest.sh.
@@ -429,7 +428,7 @@ jobs:
           (cd dist && cat *.sha256 | sed 's/ \*/  /' | LC_ALL=C sort -k2 > SHA256SUMS && sha256sum -c SHA256SUMS)
           mkdir -p public
           for suffix in \
-            macos-arm64.dmg macos-arm64.zip macos-x64.dmg macos-x64.zip \
+            macos-arm64.dmg macos-arm64.zip \
             windows-x64.msi windows-x64.zip \
             linux-arm64.tar.gz linux-arm64.zip linux-x64.tar.gz linux-x64.zip \
             linux-amd64.deb linux-arm64.deb \
