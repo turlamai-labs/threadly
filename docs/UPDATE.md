@@ -1,7 +1,7 @@
 # Updates — Threadly
 
-The family update contract lives in **turlamai/taskly** at
-[`shared/spec/UPDATE.md`](https://github.com/turlamai/taskly/blob/main/shared/spec/UPDATE.md);
+The family update contract lives in **turlamai-labs/taskly** at
+[`shared/spec/UPDATE.md`](https://github.com/turlamai-labs/taskly/blob/main/shared/spec/UPDATE.md);
 Threadly inherits its behavior contract. This page records how Threadly
 implements that contract and where its own trust facts live. The module
 header of `racket/update.rkt` is the code-level authority.
@@ -35,7 +35,7 @@ header of `racket/update.rkt` is the code-level authority.
 | Fact | Value |
 |---|---|
 | Key id | `threadly-2026-10` |
-| Feed URL | `https://github.com/turlamai/threadly/releases/latest/download/update-manifest.json` |
+| Feed URL | `https://github.com/turlamai-labs/threadly/releases/latest/download/update-manifest.json` |
 | Feed payloads | `threadly-<ver>-macos-arm64.zip`, `-macos-x64.zip`, `-windows-x64.zip`, `-linux-x64.tar.gz` (the four artifacts `scripts/make-update-manifest.sh` signs) |
 | Embedded public key | base64 raw 32 bytes — `racket/update.rkt` `current-update-public-key` and `macos-host/Sources/RivetHost/UpdateService.swift` `publicKeyBase64` (kept identical; `scripts/make-update-manifest.sh` refuses a signing key that does not match both) |
 | Key custody | private key only in the keys vault and the `UPDATE_ED25519_PRIVATE_KEY` GitHub secret; minted by `scripts/update-keys.sh` |

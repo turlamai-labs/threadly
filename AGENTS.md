@@ -15,7 +15,7 @@
 
 ## Current owner decision — 2026-11-18 quality-first
 
-This product is in **non-commercial development**. The prior 2026-10/11 product pricing, trial, paid-feature, Free/Pro and family Permit/Commerce rollout decisions are canceled. Do not introduce checkout, subscriptions, activation, commercial entitlement, paid update windows or a paywall. Do not change source-license terms or release signing and identity verification. Prioritize product correctness, reliable native experience, recovery, bilingual README and truthful website claims. The [current family portfolio](https://github.com/turlamai/turlamai.github.io/blob/master/PORTFOLIO.md) governs every slice.
+This product is in **non-commercial development**. The prior 2026-10/11 product pricing, trial, paid-feature, Free/Pro and family Permit/Commerce rollout decisions are canceled. Do not introduce checkout, subscriptions, activation, commercial entitlement, paid update windows or a paywall. Do not change source-license terms or release signing and identity verification. Prioritize product correctness, reliable native experience, recovery, bilingual README and truthful website claims. The [current family portfolio](https://github.com/turlamai-labs/turlamai.github.io/blob/master/PORTFOLIO.md) governs every slice.
 
 指引给 AI agent(及开发者):如何理解、构建、改动 Threadly。
 
@@ -26,7 +26,7 @@ Threadly 是 Racket 社区论坛(racket.discourse.group,Discourse 架构)的
 与生态动态的主场,Threadly 给它一个配得上内容质量的阅读器。**全平台
 产品,与 Taskly 同标:桌面三平台(macOS/Windows/Linux)为当前维护范围；移动端
 iOS/iPadOS/Android 为 M4 roadmap（平台原生语言），桌面换线后继续开发，不是当前交付承诺。**技术形态遵循
-[Rivet](https://github.com/turlamai/rivet) 线:**Racket 引擎 +
+[Rivet](https://github.com/turlamai-labs/rivet) 线:**Racket 引擎 +
 各平台第一方原生 UI**。产品灵魂是**阅读体验**——壳的每一像素都要按这个
 标准做(对标线见 fulcrum 的 Raycast 对标)。
 
@@ -144,7 +144,7 @@ pin、开发跟最新。图标改版走 `scripts/make-icons.py`,禁止手改生�
 
 ## 组合定位（Portfolio placement）
 
-2026-11-18 起，以产品交付质量为目标，不推进收费版、试用、商业授权或结账。既有 LICENSE 和发行签名验证保持不变。当前权威是[产品组合策略](https://github.com/turlamai/turlamai.github.io/blob/master/PORTFOLIO.zh-CN.md)。
+2026-11-18 起，以产品交付质量为目标，不推进收费版、试用、商业授权或结账。既有 LICENSE 和发行签名验证保持不变。当前权威是[产品组合策略](https://github.com/turlamai-labs/turlamai.github.io/blob/master/PORTFOLIO.zh-CN.md)。
 
 ## 产品交付与下一步（2026-11-18）
 
@@ -175,7 +175,7 @@ fixture 位于 `macos-host/Tests/RivetHostTests/`（脚本化 RivetAPI 传输，
 
 ## Documentation languages
 
-Public default documentation is English; maintain complete Chinese user paths in `*.zh-CN.md`, with reciprocal links. Update both languages when prices, quotas, installation, recovery, privacy or supported platforms change. API/protocol identifiers and commands remain unchanged; do not maintain a second normative protocol or implementation. Follow the [family language policy](https://github.com/turlamai/turlamai.github.io/blob/master/docs/DOCUMENTATION-LANGUAGES.md). Existing internal notes are not a claim that every document is bilingual.
+Public default documentation is English; maintain complete Chinese user paths in `*.zh-CN.md`, with reciprocal links. Update both languages when prices, quotas, installation, recovery, privacy or supported platforms change. API/protocol identifiers and commands remain unchanged; do not maintain a second normative protocol or implementation. Follow the [family language policy](https://github.com/turlamai-labs/turlamai.github.io/blob/master/docs/DOCUMENTATION-LANGUAGES.md). Existing internal notes are not a claim that every document is bilingual.
 
 ## Public product documentation
 
