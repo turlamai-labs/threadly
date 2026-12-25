@@ -44,6 +44,9 @@ jobs:
       - name: Install Racket (CS)
         if: runner.os != 'macOS'
         uses: Bogdanp/setup-racket@v1.15
+        with:
+          version: stable
+          distribution: full
       - name: Use Racket on the shared macOS runner
         if: runner.os == 'macOS'
         shell: bash
@@ -54,14 +57,15 @@ jobs:
           if [ -d "$HOME/tools/cmake/CMake.app/Contents/bin" ]; then
             echo "$HOME/tools/cmake/CMake.app/Contents/bin" >> "$GITHUB_PATH"
           fi
+          # The system openssl is LibreSSL without Ed25519.
+          if [ -d "$HOME/tools/openssl/bin" ]; then
+            echo "$HOME/tools/openssl/bin" >> "$GITHUB_PATH"
+          fi
           for scope in installation user; do
             for pkg in rivet crypto; do
               "$HOME/tools/racket-9.3/bin/raco" pkg uninstall --force --batch --no-setup --scope "$scope" "$pkg" >/dev/null 2>&1 || true
             done
           done
-        with:
-          version: stable
-          distribution: full
       - name: Verify standalone reader before desktop frameworks
         shell: bash
         run: |
@@ -127,6 +131,10 @@ jobs:
           echo "$HOME/tools/racket-9.3/bin" >> "$GITHUB_PATH"
           if [ -d "$HOME/tools/cmake/CMake.app/Contents/bin" ]; then
             echo "$HOME/tools/cmake/CMake.app/Contents/bin" >> "$GITHUB_PATH"
+          fi
+          # The system openssl is LibreSSL without Ed25519.
+          if [ -d "$HOME/tools/openssl/bin" ]; then
+            echo "$HOME/tools/openssl/bin" >> "$GITHUB_PATH"
           fi
           for scope in installation user; do
             for pkg in rivet crypto; do
