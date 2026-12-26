@@ -12,7 +12,7 @@ Free community reader in maintenance mode under AGPL-3.0. No commercial account 
 
 Desktop maintenance scope: macOS, Windows and Linux. Mobile and watch clients are not current deliveries.
 
-Use [official Releases](https://github.com/turlamai-labs/threadly/releases), select an explicitly listed OS/architecture asset, read its release notes and check supplied checksums. An absent asset/platform is not a delivery promise. Current macOS packages are ad-hoc signed, **not** Developer ID signed or notarized. Windows MSI/portable ZIP packages are unsigned; SmartScreen may warn. Linux packages do not require a paid developer account. Do not disable system-wide security protections to install a package. In-app updates require an Ed25519-signed manifest and a matching artifact hash.
+Download from the [product page](https://threadly.jrtx.site/), which serves the files through `dl.jrtx.site`, or from [official Releases](https://github.com/turlamai-labs/threadly/releases) when that host is unreachable; select an explicitly listed OS/architecture asset, read its release notes and check supplied checksums. An absent asset/platform is not a delivery promise. Current macOS packages are ad-hoc signed, **not** Developer ID signed or notarized. Windows MSI/portable ZIP packages are unsigned; SmartScreen may warn. Linux packages do not require a paid developer account. Do not disable system-wide security protections to install a package. In-app updates require an Ed25519-signed manifest and a matching artifact hash.
 
 ## Your first successful session
 

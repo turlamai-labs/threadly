@@ -101,7 +101,7 @@ thread and use the Summarize / Translate toolbar buttons.
 
 ## Install
 
-Download from [Releases](https://github.com/turlamai-labs/threadly/releases/latest).
+Download from the [product page](https://threadly.jrtx.site/); installers are served through `dl.jrtx.site`, with [GitHub Releases](https://github.com/turlamai-labs/threadly/releases/latest) as the fallback and the source of release notes.
 Assets follow `threadly-<version>-<os>-<arch>.<ext>`:
 
 | Platform | Installers | Portable / in-app update payload |

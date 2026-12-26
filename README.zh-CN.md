@@ -65,7 +65,7 @@ Windows / Linux 的对齐排在 issue #17 和 #18。
 
 ## 安装
 
-从 [Releases](https://github.com/turlamai-labs/threadly/releases/latest) 下载。
+从[产品页](https://threadly.jrtx.site/)下载；安装包经 `dl.jrtx.site` 中转，无法访问时回退到 [GitHub Releases](https://github.com/turlamai-labs/threadly/releases/latest)，发布说明也在那里。
 资产统一按 `threadly-<version>-<os>-<arch>.<ext>` 命名：
 
 | 平台 | 安装器 | 便携 / 应用内更新载荷 |

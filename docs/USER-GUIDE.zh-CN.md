@@ -12,7 +12,7 @@ AGPL-3.0 许可的免费社区阅读器，处于维护模式；不要求商业�
 
 桌面维护范围为 macOS、Windows、Linux；移动与手表客户端尚未交付。
 
-从[官方 Releases](https://github.com/turlamai-labs/threadly/releases)选择明确标注系统和架构的附件，阅读该版本说明并核对附带校验文件。未列出的附件或平台不视为已交付。目前 macOS 包仅使用 ad-hoc 签名，**未获得 Developer ID 签名，也未通过 Apple 公证**；Windows MSI/便携 ZIP 未签名，SmartScreen 可能提示风险。Linux 安装包无需付费开发者账号。应用内更新必须校验 Ed25519 签名及下载文件哈希；不要为安装而关闭系统安全保护。
+从[产品页](https://threadly.jrtx.site/)下载（文件经 `dl.jrtx.site` 中转），无法访问时改用[官方 Releases](https://github.com/turlamai-labs/threadly/releases)；选择明确标注系统和架构的附件，阅读该版本说明并核对附带校验文件。未列出的附件或平台不视为已交付。目前 macOS 包仅使用 ad-hoc 签名，**未获得 Developer ID 签名，也未通过 Apple 公证**；Windows MSI/便携 ZIP 未签名，SmartScreen 可能提示风险。Linux 安装包无需付费开发者账号。应用内更新必须校验 Ed25519 签名及下载文件哈希；不要为安装而关闭系统安全保护。
 
 ## 第一次使用
 
