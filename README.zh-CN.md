@@ -59,9 +59,22 @@ Windows / Linux 的对齐排在 issue #17 和 #18。
 
 - [x] M0 —— Discourse 引擎、磁盘缓存、CLI、macOS SwiftUI 壳
 - [x] M1 —— Windows 与 Linux 原生壳
-- [x] M2 —— 登录态:user API key 流、回帖、点赞、通知
-- [x] M3 —— 阅读增值:帖子摘要、翻译
+- [x] M2 —— 登录态:user API key 流、回帖、点赞（与论坛自身的点赞状态一致）、通知、标记已读——三个桌面平台均已覆盖
+- [x] M3 —— 阅读增值:通过任意 OpenAI 兼容端点做帖子摘要与翻译（可经 CLI 配置）
 - [ ] 移动端是后续原生 roadmap（M4，Swift/Kotlin），桌面换线后继续开发，不作当前承诺。
+
+## AI 功能（M3）
+
+摘要与翻译通过任意 OpenAI 兼容的 chat-completions 端点运行。在终端配置一次，所有宿主和 CLI 都会读取：
+
+```bash
+racket racket/cli.rkt ai-config --base-url https://api.openai.com/v1 \
+    --api-key sk-... --model gpt-4o-mini --target-lang Chinese
+racket racket/cli.rkt summary 4416      # 帖子 AI 摘要
+racket racket/cli.rkt translate 4416    # 帖子 AI 翻译
+```
+
+密钥以 0600 权限存放在数据目录，除了发往所配置的端点之外绝不离开本机。在桌面应用里打开一个帖子，使用工具栏上的「摘要」/「翻译」按钮。
 
 ## 安装
 
