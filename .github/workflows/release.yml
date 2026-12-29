@@ -3,6 +3,7 @@ name: Release
 on:
   push:
     tags: ['v*']
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -19,7 +20,7 @@ env:
   # past v0.14.0, the first rivet release containing the branded installer
   # experience this pin was cut for: dmg-background layout, WiX wizard
   # bitmaps, deb desktop refresh.
-  RIVET_PIN: c1f0d921e2136c0cfb2c1c1f6d273f2b26222a19
+  RIVET_PIN: 0db8b76396f70dde6d0a9c7935a0bd91d8c066f3
 
 jobs:
   # Taskly-pattern preflight: prove the signing key matches both embedded
@@ -30,6 +31,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Validate production tag and Apple credentials
+        env:
+          DEVELOPER_ID_P12_B64: ${{ secrets.DEVELOPER_ID_P12_B64 }}
+          DEVELOPER_ID_P12_PASSWORD: ${{ secrets.DEVELOPER_ID_P12_PASSWORD }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8_B64: ${{ secrets.ASC_KEY_P8_B64 }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF" == refs/tags/v* ]] || { echo "::error::Release requires a version tag"; exit 1; }
+          bash scripts/check-release-version.sh "$GITHUB_REF_NAME"
+          for name in DEVELOPER_ID_P12_B64 DEVELOPER_ID_P12_PASSWORD ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8_B64; do
+            [[ -n "${!name:-}" ]] || { echo "::error::$name is missing"; exit 1; }
+          done
       - name: Set up Racket CS
         uses: Bogdanp/setup-racket@v1.15
         with:
@@ -40,7 +55,7 @@ jobs:
       - name: Install pinned Rivet (the signer)
         run: |
           set -euo pipefail
-          git clone https://github.com/turlamai/rivet.git "$RUNNER_TEMP/rivet"
+          git clone https://github.com/turlamai-labs/rivet.git "$RUNNER_TEMP/rivet"
           git -C "$RUNNER_TEMP/rivet" checkout "$RIVET_PIN"
           raco pkg install --auto --no-docs --name rivet --link "$RUNNER_TEMP/rivet"
       - name: Sign a stub manifest with the release key
@@ -103,7 +118,7 @@ jobs:
       - name: Install pinned Rivet
         run: |
           set -euo pipefail
-          git clone https://github.com/turlamai/rivet.git "$RUNNER_TEMP/rivet"
+          git clone https://github.com/turlamai-labs/rivet.git "$RUNNER_TEMP/rivet"
           git -C "$RUNNER_TEMP/rivet" checkout "$RIVET_PIN"
           raco pkg install --auto --no-docs --name rivet --link "$RUNNER_TEMP/rivet"
       - name: Version preflight (VERSION == rivet.rktd == racket/version.rkt == tag)
@@ -205,7 +220,7 @@ jobs:
       - name: Install pinned Rivet
         shell: pwsh
         run: |
-          git clone https://github.com/turlamai/rivet.git "$env:RUNNER_TEMP\rivet"
+          git clone https://github.com/turlamai-labs/rivet.git "$env:RUNNER_TEMP\rivet"
           git -C "$env:RUNNER_TEMP\rivet" checkout $env:RIVET_PIN
           raco pkg install --auto --no-docs --name rivet --link "$env:RUNNER_TEMP\rivet"
       - name: Install WiX (v5; rivet's MSI toolchain)
@@ -258,7 +273,7 @@ jobs:
       # GitHub does not allow expressions in `uses:`, so this action pin
       # stays literal — keep it in sync with RIVET_PIN above.
       - name: Set up embeddable Racket CS
-        uses: turlamai/rivet/.github/actions/setup-embed-racket@c1f0d921e2136c0cfb2c1c1f6d273f2b26222a19
+        uses: turlamai-labs/rivet/.github/actions/setup-embed-racket@0db8b76396f70dde6d0a9c7935a0bd91d8c066f3
       # The source-built minimal runtime ships without the packages that
       # provide `raco make` (compiler-lib) and `raco ctool` (cext-lib),
       # which `raco rivet build` drives; crypto is a rivet/distribution
@@ -268,7 +283,7 @@ jobs:
       - name: Install pinned Rivet
         run: |
           set -euo pipefail
-          git clone https://github.com/turlamai/rivet.git "$RUNNER_TEMP/rivet"
+          git clone https://github.com/turlamai-labs/rivet.git "$RUNNER_TEMP/rivet"
           git -C "$RUNNER_TEMP/rivet" checkout "$RIVET_PIN"
           raco pkg install --auto --no-docs --name rivet --link "$RUNNER_TEMP/rivet"
       - name: Install GTK4, WebKitGTK, rpm and packaging tooling
@@ -363,7 +378,7 @@ jobs:
       - name: Install pinned Rivet
         run: |
           set -euo pipefail
-          git clone https://github.com/turlamai/rivet.git "$RUNNER_TEMP/rivet"
+          git clone https://github.com/turlamai-labs/rivet.git "$RUNNER_TEMP/rivet"
           git -C "$RUNNER_TEMP/rivet" checkout "$RIVET_PIN"
           raco pkg install --auto --no-docs --name rivet --link "$RUNNER_TEMP/rivet"
       - uses: actions/download-artifact@v4
@@ -404,7 +419,7 @@ jobs:
           cat >> /tmp/notes.md <<'SIGNING_STATUS'
 
           ### Package signing and updates
-          - macOS: ad-hoc development signing only. These packages are **not** Developer ID signed or Apple notarized; Gatekeeper may warn.
+          - macOS: Developer ID signed and Apple notarized (required for tagged releases).
           - Windows: MSI and portable ZIP are unsigned. Windows SmartScreen may warn; Authenticode is not configured.
           - Linux: native packages require no paid publisher account.
           - In-app update metadata is Ed25519 signed; clients must verify the signature and downloaded payload digest.

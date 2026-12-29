@@ -81,7 +81,7 @@ jobs:
             # is then the pin of record
             pin="$(grep -m1 -E '^ *RIVET_PIN:' .github/workflows/ci.yml | sed -E 's/.*RIVET_PIN:[[:space:]]*//')"
             test -n "$pin"
-            spec="https://github.com/turlamai/rivet.git#$pin"
+            spec="https://github.com/turlamai-labs/rivet.git#$pin"
           else
             # the N workflows may pin through the env indirection (a
             # "RIVET_PIN:" env block at the top) rather than a literal ref
