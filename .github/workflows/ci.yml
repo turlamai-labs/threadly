@@ -7,6 +7,9 @@ on:
   pull_request:
     paths-ignore: ["README.md", "README.zh-CN.md", "site/family.css", "site/family.js", "site/site-kit.version"]
 
+permissions:
+  contents: read
+
 concurrency:
   # GitHub retains only one pending run per concurrency group. Main runs
   # must have unique groups so a later push cannot silently drop a queued
