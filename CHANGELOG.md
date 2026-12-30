@@ -5,6 +5,11 @@ All notable changes to Threadly are documented here. Format follows
 
 ## [Unreleased]
 
+### Removed
+
+- Intel macOS build: releases and the update feed now ship Apple silicon
+  only, matching the supported-platform policy.
+
 ## [0.15.0] - 2026-11-11
 
 The anonymous reading round: with the forum's user API key issuance

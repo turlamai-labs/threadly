@@ -8,7 +8,7 @@
 #   <tag>       release tag, e.g. v1.4.0 (must match the VERSION file)
 #   <dist-dir>  directory containing the release artifacts, i.e. the names
 #               the release pipeline produces:
-#                 threadly-<ver>-macos-arm64.zip   threadly-<ver>-macos-x64.zip
+#                 threadly-<ver>-macos-arm64.zip
 #                 threadly-<ver>-windows-x64.zip
 #                 threadly-<ver>-linux-x64.tar.gz
 #               (the DMG / MSI / deb / rpm / AppImage are human installers,
@@ -104,7 +104,6 @@ raco rivet sign-manifest \
   --private-key "$KEY_DER" \
   --output "$DIST/update-manifest.json" \
   --artifact "macos:arm64:zip:$DIST/threadly-$VERSION-macos-arm64.zip" \
-  --artifact "macos:x64:zip:$DIST/threadly-$VERSION-macos-x64.zip" \
   --artifact "windows:x64:zip:$DIST/threadly-$VERSION-windows-x64.zip" \
   --artifact "linux:x64:targz:$DIST/threadly-$VERSION-linux-x64.tar.gz" \
   --rollback-allowed
