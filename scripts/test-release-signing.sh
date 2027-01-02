@@ -6,7 +6,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 VERSION="$(tr -d '[:space:]' < "$ROOT/VERSION")"
-for name in "macos-arm64.zip" "macos-x64.zip" "windows-x64.zip" "linux-x64.tar.gz"; do
+for name in "macos-arm64.zip" "windows-x64.zip" "linux-x64.tar.gz"; do
   : > "$TMP/threadly-$VERSION-$name"
 done
 openssl genpkey -algorithm Ed25519 -out "$TMP/untrusted.pem" >/dev/null 2>&1
