@@ -6,6 +6,9 @@ on:
     branches: [main]
   pull_request:
     paths-ignore: ["README.md", "README.zh-CN.md", "site/family.css", "site/family.js", "site/site-kit.version"]
+  schedule:
+    - cron: "11 6 * * *"
+
 
 permissions:
   contents: read
@@ -31,7 +34,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: [ubuntu-latest, windows-latest]
     steps:
       - uses: actions/checkout@v4
       - name: Version preflight (VERSION == rivet.rktd == racket/version.rkt)
@@ -91,6 +94,7 @@ jobs:
           racket racket/cli.rkt bad-command 2>/dev/null && exit 1 || test $? -eq 2
 
   macos-host:
+    if: github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'macos')
     name: macOS host build
     runs-on: macos-latest
     steps:
